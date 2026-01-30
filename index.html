@@ -1,58 +1,1249 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>L'Art de la Comptabilité</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Italiana&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <style>
-    body {
-      background-color: #f4e4bc;
-      background-image: url("https://www.transparenttextures.com/patterns/parchment.png");
-      font-family: 'Playfair Display', serif;
-    }
-    .renaissance-font {
-      font-family: 'Cinzel', serif;
-    }
-    .cursive-font {
-      font-family: 'Great+Vibes', cursive;
-    }
-    .italiana-font {
-      font-family: 'Italiana', serif;
-    }
-    /* Custom Scrollbar for parchment look */
-    ::-webkit-scrollbar {
-      width: 10px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #e4d4ac;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #8b5e3c;
-      border-radius: 5px;
-    }
-    .ink-text {
-      color: #1a2a3a;
-    }
-    .gold-border {
-      border: 4px double #b8860b;
-    }
-  </style>
-<script type="importmap">
-{
-  "imports": {
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3"
-  }
-}
-</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Affectation du Résultat - Application Pédagogique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #dbeafe;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --error: #ef4444;
+            --error-light: #fee2e2;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --gradient-start: #667eea;
+            --gradient-end: #764ba2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .header h1 { font-size: 2rem; font-weight: 700; position: relative; z-index: 1; margin-bottom: 0.5rem; }
+        .header p { font-size: 1rem; opacity: 0.9; position: relative; z-index: 1; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-title .icon {
+            width: 32px; height: 32px;
+            background: var(--primary-light);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem;
+        }
+
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+
+        .menu-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--border);
+        }
+
+        .menu-card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .menu-card.benefice { border-color: var(--success); }
+        .menu-card.benefice:hover { background: var(--success-light); }
+        .menu-card.perte { border-color: var(--error); }
+        .menu-card.perte:hover { background: var(--error-light); }
+        .menu-card .emoji { font-size: 3rem; margin-bottom: 1rem; }
+        .menu-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .menu-card p { color: var(--text-light); font-size: 0.9rem; }
+
+        .accounting-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+        @media (max-width: 768px) { .accounting-tables { grid-template-columns: 1fr; } }
+
+        .table-container { border: 2px solid var(--border); border-radius: 12px; overflow: hidden; }
+        .table-header { background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); color: white; padding: 0.75rem 1rem; font-weight: 600; text-align: center; }
+        .table-content { display: grid; grid-template-columns: 1fr 1fr; }
+        .table-side { padding: 1rem; }
+        .table-side.left { border-right: 1px solid var(--border); background: #fafbfc; }
+        .table-side h4 { font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.75rem; text-transform: uppercase; }
+        .table-row { display: flex; justify-content: space-between; padding: 0.5rem 0; font-size: 0.9rem; }
+        .table-row.total { border-top: 2px solid var(--text); margin-top: 0.5rem; padding-top: 0.75rem; font-weight: 600; }
+        .table-row.result { color: var(--primary); font-weight: 600; }
+        .amount { font-family: 'JetBrains Mono', monospace; }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+        .input-row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+        input[type="number"], input[type="text"], select {
+            font-family: 'JetBrains Mono', monospace;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            width: 120px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus { outline: none; border-color: var(--primary); }
+        input.shown-answer { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); font-weight: 500; }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary { background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4); }
+        .btn-success { background: var(--success); color: white; }
+        .btn-success:hover { background: #059669; }
+        .btn-secondary { background: var(--border); color: var(--text); }
+        .btn-secondary:hover { background: #cbd5e1; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-warning:hover { background: #d97706; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-group { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+
+        .feedback { padding: 1rem; border-radius: 8px; margin: 1rem 0; display: none; }
+        .feedback.show { display: block; animation: fadeIn 0.3s ease; }
+        .feedback.success { background: var(--success-light); border: 1px solid var(--success); color: #065f46; }
+        .feedback.error { background: var(--error-light); border: 1px solid var(--error); color: #991b1b; }
+        .feedback.info { background: var(--primary-light); border: 1px solid var(--primary); color: #1e40af; }
+
+        .journal-entry { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin: 1rem 0; }
+        .journal-header { font-weight: 600; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary); color: var(--primary); }
+        .journal-line { display: grid; grid-template-columns: 100px 1fr 100px 100px; gap: 1rem; padding: 0.5rem 0; align-items: center; }
+        .journal-line.header { font-weight: 600; color: var(--text-light); font-size: 0.85rem; text-transform: uppercase; }
+        .journal-line input { width: 100%; }
+        .journal-line input:disabled { background: #f1f5f9; cursor: not-allowed; }
+
+        .t-accounts { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; margin: 1.5rem 0; }
+        .t-account { min-width: 200px; border: 2px solid var(--text); }
+        .t-account-title { background: var(--text); color: white; text-align: center; padding: 0.5rem; font-weight: 600; font-size: 0.85rem; }
+        .t-account-body { display: grid; grid-template-columns: 1fr 1fr; min-height: 80px; }
+        .t-account-side { padding: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; }
+        .t-account-side.debit { border-right: 2px solid var(--text); }
+        .t-account-labels { display: grid; grid-template-columns: 1fr 1fr; font-size: 0.75rem; color: var(--text-light); text-align: center; padding: 0.25rem; background: #f1f5f9; }
+
+        .affectation-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+        .affectation-table th, .affectation-table td { padding: 0.75rem; text-align: left; border: 1px solid var(--border); }
+        .affectation-table th { background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); color: white; font-weight: 500; }
+        .affectation-table tr:nth-child(even) { background: #f8fafc; }
+        .affectation-table .code { font-family: 'JetBrains Mono', monospace; color: var(--primary); font-weight: 500; }
+        .affectation-table .amount-cell { text-align: right; font-family: 'JetBrains Mono', monospace; }
+        .affectation-table input { width: 120px; text-align: right; }
+        .affectation-table .highlight-row { background: var(--success-light) !important; }
+        .affectation-table .warning-row { background: var(--warning-light) !important; }
+        .affectation-table .error-row { background: var(--error-light) !important; }
+        .affectation-table .info-row { background: var(--primary-light) !important; }
+
+        .highlight-box { padding: 1.25rem; border-radius: 12px; margin: 1.5rem 0; border-left: 4px solid; }
+        .highlight-box.info { background: var(--primary-light); border-color: var(--primary); }
+        .highlight-box.warning { background: var(--warning-light); border-color: var(--warning); }
+        .highlight-box.success { background: var(--success-light); border-color: var(--success); }
+        .highlight-box.error { background: var(--error-light); border-color: var(--error); }
+        .highlight-box h4 { font-weight: 600; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+
+        .steps { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .step { padding: 0.5rem 1rem; background: var(--border); border-radius: 20px; font-size: 0.85rem; color: var(--text-light); }
+        .step.active { background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); color: white; }
+        .step.completed { background: var(--success); color: white; }
+
+        .nav-buttons { display: flex; gap: 1rem; margin-top: 2rem; justify-content: space-between; flex-wrap: wrap; }
+        .section { display: none; }
+        .section.active { display: block; }
+
+        .formula { background: #1e293b; color: #e2e8f0; padding: 1rem 1.5rem; border-radius: 8px; font-family: 'JetBrains Mono', monospace; margin: 1rem 0; overflow-x: auto; }
+        .formula .highlight { color: #fbbf24; }
+        .formula .result { color: #34d399; }
+
+        .badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500; }
+        .badge.success { background: var(--success-light); color: #065f46; }
+        .badge.warning { background: var(--warning-light); color: #92400e; }
+
+        @media (max-width: 600px) {
+            .container { padding: 1rem; }
+            .card { padding: 1.25rem; }
+            .header h1 { font-size: 1.5rem; }
+            .journal-line { grid-template-columns: 1fr; gap: 0.5rem; }
+        }
+    </style>
 </head>
 <body>
-  <div id="root"></div>
+    <header class="header">
+        <h1>📊 L'Affectation du Résultat</h1>
+        <p>Application pédagogique interactive • Comptabilité 6e TQ</p>
+    </header>
+
+    <div class="container">
+        <!-- MENU PRINCIPAL -->
+        <div id="menu" class="section active">
+            <div class="card">
+                <div class="card-title"><span class="icon">🎯</span>Choisissez votre scénario d'apprentissage</div>
+                <p>Sélectionnez l'exemple que vous souhaitez étudier. Chaque scénario vous guidera à travers les étapes de l'affectation du résultat de la société DONALD.</p>
+                <div class="menu-grid">
+                    <div class="menu-card benefice" onclick="startExample('benefice')">
+                        <div class="emoji">📈</div>
+                        <h3>Exemple 1 : Bénéfice</h3>
+                        <p>La société DONALD réalise un bénéfice de 20.000 €</p>
+                        <span class="badge success">Résultat positif</span>
+                    </div>
+                    <div class="menu-card perte" onclick="startExample('perte')">
+                        <div class="emoji">📉</div>
+                        <h3>Exemple 2 : Perte</h3>
+                        <p>La société DONALD subit une perte de 20.000 €</p>
+                        <span class="badge warning">Résultat négatif</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="icon">📚</span>Rappel : Qu'est-ce que l'affectation du résultat ?</div>
+                <p>L'affectation du résultat consiste à <strong>transférer dans le bilan</strong> les différentes composantes du résultat à affecter :</p>
+                <div class="highlight-box info">
+                    <h4>🟢 En cas de bénéfice :</h4>
+                    <p>Le bénéfice peut être "éclaté" en capitaux propres (réserves, bénéfice reporté) ou en dettes (dividendes, tantièmes).</p>
+                </div>
+                <div class="highlight-box warning">
+                    <h4>🔴 En cas de perte :</h4>
+                    <p>La perte est transformée en réduction de capitaux propres (perte reportée), à moins qu'elle ne soit apurée par des versements des associés.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXEMPLE 1 : BÉNÉFICE - ÉTAPE 1 -->
+        <div id="benefice-step1" class="section">
+            <div class="steps">
+                <span class="step active">1. Déterminer le résultat</span>
+                <span class="step">2. Cas de base</span>
+                <span class="step">3. Hypothèse 1</span>
+                <span class="step">4. Hypothèse 2</span>
+                <span class="step">5. Hypothèse 3</span>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="icon">📋</span>Exemple 1 : La société DONALD (Bénéfice)</div>
+                <div class="highlight-box info">
+                    <h4>📝 Énoncé :</h4>
+                    <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                        <li>Capital : 100.000 € | Réserve légale : 10.000 € | Banque : 110.000 €</li>
+                        <li>Achat de marchandises : 50.000 € (+TVA 21%)</li>
+                        <li>Frais de publicité (SDB) : 30.000 € (+TVA 21%)</li>
+                        <li>Ventes de marchandises : 100.000 € (+TVA 21%)</li>
+                    </ul>
+                </div>
+                <div class="accounting-tables">
+                    <div class="table-container">
+                        <div class="table-header">BILAN</div>
+                        <div class="table-content">
+                            <div class="table-side left">
+                                <h4>Actif</h4>
+                                <div class="table-row"><span>Clients</span><span class="amount">121.000 €</span></div>
+                                <div class="table-row"><span>Banque</span><span class="amount">110.000 €</span></div>
+                                <div class="table-row total"><span>Total</span><span class="amount">231.000 €</span></div>
+                            </div>
+                            <div class="table-side">
+                                <h4>Passif</h4>
+                                <div class="table-row"><span>Capital</span><span class="amount">100.000 €</span></div>
+                                <div class="table-row"><span>Réserve légale</span><span class="amount">10.000 €</span></div>
+                                <div class="table-row"><span>TVA à payer</span><span class="amount">4.200 €</span></div>
+                                <div class="table-row"><span>Fournisseurs</span><span class="amount">96.800 €</span></div>
+                                <div class="table-row total"><span>Total</span><span class="amount">211.000 €</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <div class="table-header">COMPTE DE RÉSULTATS</div>
+                        <div class="table-content">
+                            <div class="table-side left">
+                                <h4>Charges</h4>
+                                <div class="table-row"><span>Achats march.</span><span class="amount">50.000 €</span></div>
+                                <div class="table-row"><span>SDB (publicité)</span><span class="amount">30.000 €</span></div>
+                                <div class="table-row result" id="benefice-row" style="display: none;"><span>Bénéfice</span><span class="amount">20.000 €</span></div>
+                                <div class="table-row total"><span>Total</span><span class="amount" id="charges-total">80.000 €</span></div>
+                            </div>
+                            <div class="table-side">
+                                <h4>Produits</h4>
+                                <div class="table-row"><span>Ventes march.</span><span class="amount">100.000 €</span></div>
+                                <div class="table-row total"><span>Total</span><span class="amount">100.000 €</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="highlight-box warning">
+                    <h4>🤔 Quel est le résultat de l'entreprise ?</h4>
+                </div>
+                <div class="form-group">
+                    <div class="input-row">
+                        <input type="number" id="resultat-montant">
+                        <span>€</span>
+                        <select id="resultat-type">
+                            <option value="">Type...</option>
+                            <option value="benefice">Bénéfice</option>
+                            <option value="perte">Perte</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="verifierResultatBenefice()">✓ Vérifier</button>
+                    <button class="btn btn-warning" onclick="voirReponseResultatBenefice()">👁 Voir la réponse</button>
+                </div>
+                <div id="feedback-resultat-benefice" class="feedback"></div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="showSection('menu')">← Retour au menu</button>
+                <button class="btn btn-primary" id="btn-next-1" onclick="showSection('benefice-step2')" disabled>Continuer →</button>
+            </div>
+        </div>
+
+        <!-- EXEMPLE 1 : BÉNÉFICE - ÉTAPE 2 (Cas de base) -->
+        <div id="benefice-step2" class="section">
+            <div class="steps">
+                <span class="step completed">1. Déterminer le résultat</span>
+                <span class="step active">2. Cas de base</span>
+                <span class="step">3. Hypothèse 1</span>
+                <span class="step">4. Hypothèse 2</span>
+                <span class="step">5. Hypothèse 3</span>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="icon">✅</span>Cas de base : Réserve légale = 10% du capital</div>
+                <div class="highlight-box success">
+                    <h4>💡 Vérification :</h4>
+                    <div class="formula">Réserve légale / Capital = <span class="highlight">10.000 € / 100.000 €</span> = <span class="result">10%</span></div>
+                    <p><strong>Pas d'obligation de dotation supplémentaire !</strong> Pas de résultat reporté précédent.</p>
+                </div>
+                <div class="highlight-box info"><h4>✏️ Complétez le tableau d'affectation :</h4></div>
+                <table class="affectation-table">
+                    <thead><tr><th colspan="2">AFFECTATIONS ET PRÉLÈVEMENTS</th><th>Codes</th><th>Exercice</th></tr></thead>
+                    <tbody>
+                        <tr><td colspan="2"><strong>Bénéfice (Perte) à affecter</strong></td><td class="code">9906</td><td class="amount-cell"><input type="number" id="cas1-tab-9906"></td></tr>
+                        <tr><td></td><td>Bénéfice de l'exercice à affecter</td><td class="code">(9905)</td><td class="amount-cell"><input type="number" id="cas1-tab-9905"></td></tr>
+                        <tr><td></td><td>Résultat reporté de l'exercice précédent</td><td class="code">14P</td><td class="amount-cell"><input type="number" id="cas1-tab-14P"></td></tr>
+                        <tr><td></td><td>à la réserve légale</td><td class="code">6920</td><td class="amount-cell"><input type="number" id="cas1-tab-6920"></td></tr>
+                        <tr class="highlight-row"><td colspan="2"><strong>Bénéfice à reporter</strong></td><td class="code">(14)</td><td class="amount-cell"><input type="number" id="cas1-tab-14"></td></tr>
+                    </tbody>
+                </table>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="verifierCas1Tableau()">✓ Vérifier</button>
+                    <button class="btn btn-warning" onclick="voirReponseCas1Tableau()">👁 Voir les réponses</button>
+                </div>
+                <div id="feedback-cas1-tableau" class="feedback"></div>
+                <div id="cas1-ecritures" style="display: none;">
+                    <div class="highlight-box info"><h4>✏️ Comptabilisez l'écriture d'affectation :</h4></div>
+                    <div class="journal-entry">
+                        <div class="journal-header">📖 Report du bénéfice</div>
+                        <div class="journal-line header"><span>Compte</span><span>Libellé</span><span>Débit</span><span>Crédit</span></div>
+                        <div class="journal-line"><input type="text" id="cas1-compte1"><span>Bénéfice à reporter</span><input type="number" id="cas1-debit1"><input type="number" id="cas1-credit1" disabled></div>
+                        <div class="journal-line"><input type="text" id="cas1-compte2"><span>Bénéfice reporté</span><input type="number" id="cas1-debit2" disabled><input type="number" id="cas1-credit2"></div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="verifierCas1()">✓ Vérifier</button>
+                        <button class="btn btn-warning" onclick="voirReponseCas1()">👁 Voir la réponse</button>
+                    </div>
+                    <div id="feedback-cas1" class="feedback"></div>
+                    <div id="explication-cas1" style="display: none;">
+                        <div class="highlight-box success">
+                            <h4>✅ Explication :</h4>
+                            <p><strong>6930 "Bénéfice à reporter"</strong> = compte de charges (classe 6) qui solde le compte de résultats.</p>
+                            <p><strong>1400 "Bénéfice reporté"</strong> = compte de bilan (passif) qui augmente les capitaux propres.</p>
+                        </div>
+                        <div class="t-accounts">
+                            <div class="t-account"><div class="t-account-title">6930 Bénéfice à reporter</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit">20.000</div><div class="t-account-side credit"></div></div></div>
+                            <div class="t-account"><div class="t-account-title">1400 Bénéfice reporté</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit"></div><div class="t-account-side credit">20.000</div></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="showSection('benefice-step1')">← Retour</button>
+                <button class="btn btn-primary" id="btn-next-2" onclick="showSection('benefice-step3')" disabled>Continuer →</button>
+            </div>
+        </div>
+
+        <!-- EXEMPLE 1 : BÉNÉFICE - ÉTAPE 3 (Hypothèse 1) -->
+        <div id="benefice-step3" class="section">
+            <div class="steps">
+                <span class="step completed">1. Déterminer le résultat</span>
+                <span class="step completed">2. Cas de base</span>
+                <span class="step active">3. Hypothèse 1</span>
+                <span class="step">4. Hypothèse 2</span>
+                <span class="step">5. Hypothèse 3</span>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="icon">⚠️</span>Problème de la réserve légale !</div>
+                <div class="highlight-box warning">
+                    <h4>📜 Obligation légale (CSA) :</h4>
+                    <p>Les <strong>SA</strong> doivent prélever <strong>5% au moins</strong> du bénéfice net pour la réserve légale, jusqu'à ce qu'elle atteigne <strong>10% du capital</strong>.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="icon">🔢</span>Hypothèse 1 : Réserve légale = 8.000 € (< 10%)</div>
+                <div class="formula">8.000 € / 100.000 € = <span class="result">8%</span> (< 10%) → Dotation obligatoire !</div>
+                <div class="form-group">
+                    <label>Montant à affecter à la réserve légale (5% de 20.000 €) :</label>
+                    <div class="input-row"><input type="number" id="hyp1-reserve"><span>€</span></div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="verifierHyp1Reserve()">✓ Vérifier</button>
+                    <button class="btn btn-warning" onclick="voirReponseHyp1Reserve()">👁 Voir la réponse</button>
+                </div>
+                <div id="feedback-hyp1-reserve" class="feedback"></div>
+                <div id="hyp1-suite" style="display: none;">
+                    <div class="highlight-box info"><h4>✏️ Complétez le tableau d'affectation :</h4></div>
+                    <table class="affectation-table">
+                        <thead><tr><th colspan="2">AFFECTATIONS ET PRÉLÈVEMENTS</th><th>Codes</th><th>Exercice</th></tr></thead>
+                        <tbody>
+                            <tr><td colspan="2"><strong>Bénéfice à affecter</strong></td><td class="code">9906</td><td class="amount-cell"><input type="number" id="hyp1-tab-9906"></td></tr>
+                            <tr><td></td><td>Bénéfice de l'exercice</td><td class="code">(9905)</td><td class="amount-cell"><input type="number" id="hyp1-tab-9905"></td></tr>
+                            <tr><td></td><td>Résultat reporté précédent</td><td class="code">14P</td><td class="amount-cell"><input type="number" id="hyp1-tab-14P"></td></tr>
+                            <tr class="warning-row"><td></td><td>à la réserve légale</td><td class="code">6920</td><td class="amount-cell"><input type="number" id="hyp1-tab-6920"></td></tr>
+                            <tr class="highlight-row"><td colspan="2"><strong>Bénéfice à reporter</strong></td><td class="code">(14)</td><td class="amount-cell"><input type="number" id="hyp1-tab-14"></td></tr>
+                        </tbody>
+                    </table>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="verifierHyp1Tableau()">✓ Vérifier</button>
+                        <button class="btn btn-warning" onclick="voirReponseHyp1Tableau()">👁 Voir les réponses</button>
+                    </div>
+                    <div id="feedback-hyp1-tableau" class="feedback"></div>
+                    <div id="hyp1-ecritures" style="display: none;">
+                        <div class="highlight-box info"><h4>✏️ Comptabilisez les 2 écritures :</h4></div>
+                        <div class="journal-entry">
+                            <div class="journal-header">📖 Écriture 1 : Dotation à la réserve légale</div>
+                            <div class="journal-line header"><span>Compte</span><span>Libellé</span><span>Débit</span><span>Crédit</span></div>
+                            <div class="journal-line"><input type="text" id="hyp1-e1-compte1"><span>Dotation à la réserve légale</span><input type="number" id="hyp1-e1-debit1"><input type="number" id="hyp1-e1-credit1" disabled></div>
+                            <div class="journal-line"><input type="text" id="hyp1-e1-compte2"><span>Réserve légale</span><input type="number" id="hyp1-e1-debit2" disabled><input type="number" id="hyp1-e1-credit2"></div>
+                        </div>
+                        <div class="journal-entry">
+                            <div class="journal-header">📖 Écriture 2 : Report du bénéfice</div>
+                            <div class="journal-line header"><span>Compte</span><span>Libellé</span><span>Débit</span><span>Crédit</span></div>
+                            <div class="journal-line"><input type="text" id="hyp1-e2-compte1"><span>Bénéfice à reporter</span><input type="number" id="hyp1-e2-debit1"><input type="number" id="hyp1-e2-credit1" disabled></div>
+                            <div class="journal-line"><input type="text" id="hyp1-e2-compte2"><span>Bénéfice reporté</span><input type="number" id="hyp1-e2-debit2" disabled><input type="number" id="hyp1-e2-credit2"></div>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-primary" onclick="verifierHyp1Ecritures()">✓ Vérifier</button>
+                            <button class="btn btn-warning" onclick="voirReponseHyp1Ecritures()">👁 Voir les réponses</button>
+                        </div>
+                        <div id="feedback-hyp1-ecritures" class="feedback"></div>
+                        <div id="explication-hyp1" style="display: none;">
+                            <div class="highlight-box success"><h4>✅ Comptes en T :</h4></div>
+                            <div class="t-accounts">
+                                <div class="t-account"><div class="t-account-title">6920 Dotation RL</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit">1.000</div><div class="t-account-side credit"></div></div></div>
+                                <div class="t-account"><div class="t-account-title">1300 Réserve légale</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit"></div><div class="t-account-side credit">8.000<br>1.000</div></div></div>
+                                <div class="t-account"><div class="t-account-title">6930 Bénéfice à reporter</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit">19.000</div><div class="t-account-side credit"></div></div></div>
+                                <div class="t-account"><div class="t-account-title">1400 Bénéfice reporté</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit"></div><div class="t-account-side credit">19.000</div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="showSection('benefice-step2')">← Retour</button>
+                <button class="btn btn-primary" id="btn-next-3" onclick="showSection('benefice-step4')" disabled>Continuer →</button>
+            </div>
+        </div>
+
+        <!-- EXEMPLE 1 : BÉNÉFICE - ÉTAPE 4 (Hypothèse 2) -->
+        <div id="benefice-step4" class="section">
+            <div class="steps">
+                <span class="step completed">1. Déterminer le résultat</span>
+                <span class="step completed">2. Cas de base</span>
+                <span class="step completed">3. Hypothèse 1</span>
+                <span class="step active">4. Hypothèse 2</span>
+                <span class="step">5. Hypothèse 3</span>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="icon">📊</span>Hypothèse 2 : Bénéfice reporté précédent = 2.000 €</div>
+                <div class="highlight-box info">
+                    <h4>📋 Situation :</h4>
+                    <p>Réserve légale : 8.000 € | <strong>Bénéfice reporté précédent : 2.000 €</strong> | Bénéfice exercice : 20.000 €</p>
+                </div>
+                <div class="highlight-box warning">
+                    <h4>⚠️ Rappel :</h4>
+                    <p>D'abord transférer le résultat reporté précédent vers le compte de résultats !</p>
+                </div>
+                <div class="formula">Bénéfice à affecter = <span class="highlight">20.000 + 2.000</span> = <span class="result">22.000 €</span></div>
+                <p><strong>Attention :</strong> La réserve légale = 5% × 20.000 € (bénéfice exercice uniquement) = <strong>1.000 €</strong></p>
+                <div class="highlight-box info"><h4>✏️ Complétez le tableau :</h4></div>
+                <table class="affectation-table">
+                    <thead><tr><th colspan="2">AFFECTATIONS ET PRÉLÈVEMENTS</th><th>Codes</th><th>Exercice</th></tr></thead>
+                    <tbody>
+                        <tr><td colspan="2"><strong>Bénéfice à affecter</strong></td><td class="code">9906</td><td class="amount-cell"><input type="number" id="hyp2-tab-9906"></td></tr>
+                        <tr><td></td><td>Bénéfice de l'exercice</td><td class="code">(9905)</td><td class="amount-cell"><input type="number" id="hyp2-tab-9905"></td></tr>
+                        <tr class="info-row"><td></td><td>Bénéfice reporté précédent</td><td class="code">14P</td><td class="amount-cell"><input type="number" id="hyp2-tab-14P"></td></tr>
+                        <tr class="warning-row"><td></td><td>à la réserve légale</td><td class="code">6920</td><td class="amount-cell"><input type="number" id="hyp2-tab-6920"></td></tr>
+                        <tr class="highlight-row"><td colspan="2"><strong>Bénéfice à reporter</strong></td><td class="code">(14)</td><td class="amount-cell"><input type="number" id="hyp2-tab-14"></td></tr>
+                    </tbody>
+                </table>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="verifierHyp2Tableau()">✓ Vérifier</button>
+                    <button class="btn btn-warning" onclick="voirReponseHyp2Tableau()">👁 Voir les réponses</button>
+                </div>
+                <div id="feedback-hyp2-tableau" class="feedback"></div>
+                <div id="hyp2-ecritures" style="display: none;">
+                    <div class="highlight-box info"><h4>✏️ Comptabilisez les 3 écritures :</h4></div>
+                    <div class="journal-entry">
+                        <div class="journal-header">📖 Écriture 1 : Transfert du bénéfice reporté précédent</div>
+                        <div class="journal-line header"><span>Compte</span><span>Libellé</span><span>Débit</span><span>Crédit</span></div>
+                        <div class="journal-line"><input type="text" id="hyp2-e1-compte1"><span>Bénéfice reporté</span><input type="number" id="hyp2-e1-debit1"><input type="number" id="hyp2-e1-credit1" disabled></div>
+                        <div class="journal-line"><input type="text" id="hyp2-e1-compte2"><span>Bénéfice reporté ex. préc.</span><input type="number" id="hyp2-e1-debit2" disabled><input type="number" id="hyp2-e1-credit2"></div>
+                    </div>
+                    <div class="journal-entry">
+                        <div class="journal-header">📖 Écriture 2 : Dotation à la réserve légale</div>
+                        <div class="journal-line header"><span>Compte</span><span>Libellé</span><span>Débit</span><span>Crédit</span></div>
+                        <div class="journal-line"><input type="text" id="hyp2-e2-compte1"><span>Dotation à la réserve légale</span><input type="number" id="hyp2-e2-debit1"><input type="number" id="hyp2-e2-credit1" disabled></div>
+                        <div class="journal-line"><input type="text" id="hyp2-e2-compte2"><span>Réserve légale</span><input type="number" id="hyp2-e2-debit2" disabled><input type="number" id="hyp2-e2-credit2"></div>
+                    </div>
+                    <div class="journal-entry">
+                        <div class="journal-header">📖 Écriture 3 : Report du bénéfice</div>
+                        <div class="journal-line header"><span>Compte</span><span>Libellé</span><span>Débit</span><span>Crédit</span></div>
+                        <div class="journal-line"><input type="text" id="hyp2-e3-compte1"><span>Bénéfice à reporter</span><input type="number" id="hyp2-e3-debit1"><input type="number" id="hyp2-e3-credit1" disabled></div>
+                        <div class="journal-line"><input type="text" id="hyp2-e3-compte2"><span>Bénéfice reporté</span><input type="number" id="hyp2-e3-debit2" disabled><input type="number" id="hyp2-e3-credit2"></div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="verifierHyp2()">✓ Vérifier</button>
+                        <button class="btn btn-warning" onclick="voirReponseHyp2()">👁 Voir les réponses</button>
+                    </div>
+                    <div id="feedback-hyp2" class="feedback"></div>
+                    <div id="explication-hyp2" style="display: none;">
+                        <div class="highlight-box success"><h4>✅ Comptes en T :</h4></div>
+                        <div class="t-accounts">
+                            <div class="t-account"><div class="t-account-title">1400 Bénéfice reporté</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit">2.000 (1)</div><div class="t-account-side credit">(0) 2.000<br>(3) 21.000</div></div></div>
+                            <div class="t-account"><div class="t-account-title">7900 Bén. rep. ex. préc.</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit"></div><div class="t-account-side credit">(1) 2.000</div></div></div>
+                            <div class="t-account"><div class="t-account-title">6920 Dotation RL</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit">(2) 1.000</div><div class="t-account-side credit"></div></div></div>
+                            <div class="t-account"><div class="t-account-title">6930 Bénéfice à reporter</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit">(3) 21.000</div><div class="t-account-side credit"></div></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="showSection('benefice-step3')">← Retour</button>
+                <button class="btn btn-primary" id="btn-next-4" onclick="showSection('benefice-step5')" disabled>Continuer →</button>
+            </div>
+        </div>
+
+        <!-- EXEMPLE 1 : BÉNÉFICE - ÉTAPE 5 (Hypothèse 3) -->
+        <div id="benefice-step5" class="section">
+            <div class="steps">
+                <span class="step completed">1. Déterminer le résultat</span>
+                <span class="step completed">2. Cas de base</span>
+                <span class="step completed">3. Hypothèse 1</span>
+                <span class="step completed">4. Hypothèse 2</span>
+                <span class="step active">5. Hypothèse 3</span>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="icon">🔴</span>Hypothèse 3 : Perte reportée précédente = 7.000 €</div>
+                <div class="highlight-box warning">
+                    <h4>📋 Situation :</h4>
+                    <p>Réserve légale : 8.000 € | <strong>Perte reportée précédente : 7.000 €</strong> | Bénéfice exercice : 20.000 €</p>
+                </div>
+                <div class="highlight-box error">
+                    <h4>⚠️ ATTENTION - Calcul spécial !</h4>
+                    <p>La réserve légale se calcule sur le bénéfice <strong>DIMINUÉ</strong> de la perte reportée précédente !</p>
+                </div>
+                <div class="formula">Bénéfice à affecter = <span class="highlight">20.000 - 7.000</span> = <span class="result">13.000 €</span></div>
+                <div class="form-group">
+                    <label>Montant à affecter à la réserve légale (5% × [Bénéfice - Perte reportée]) :</label>
+                    <div class="input-row"><input type="number" id="hyp3-reserve"><span>€</span></div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="verifierHyp3Reserve()">✓ Vérifier</button>
+                    <button class="btn btn-warning" onclick="voirReponseHyp3Reserve()">👁 Voir la réponse</button>
+                </div>
+                <div id="feedback-hyp3-reserve" class="feedback"></div>
+                <div id="hyp3-suite" style="display: none;">
+                    <div class="formula">Réserve légale = 5% × <span class="highlight">13.000 €</span> = <span class="result">650 €</span></div>
+                    <div class="highlight-box info"><h4>✏️ Complétez le tableau :</h4></div>
+                    <table class="affectation-table">
+                        <thead><tr><th colspan="2">AFFECTATIONS ET PRÉLÈVEMENTS</th><th>Codes</th><th>Exercice</th></tr></thead>
+                        <tbody>
+                            <tr><td colspan="2"><strong>Bénéfice à affecter</strong></td><td class="code">9906</td><td class="amount-cell"><input type="number" id="hyp3-tab-9906"></td></tr>
+                            <tr><td></td><td>Bénéfice de l'exercice</td><td class="code">(9905)</td><td class="amount-cell"><input type="number" id="hyp3-tab-9905"></td></tr>
+                            <tr class="error-row"><td></td><td>Perte reportée précédente (négatif)</td><td class="code">14P</td><td class="amount-cell"><input type="number" id="hyp3-tab-14P"></td></tr>
+                            <tr class="warning-row"><td></td><td>à la réserve légale</td><td class="code">6920</td><td class="amount-cell"><input type="number" id="hyp3-tab-6920"></td></tr>
+                            <tr class="highlight-row"><td colspan="2"><strong>Bénéfice à reporter</strong></td><td class="code">(14)</td><td class="amount-cell"><input type="number" id="hyp3-tab-14"></td></tr>
+                        </tbody>
+                    </table>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="verifierHyp3Tableau()">✓ Vérifier</button>
+                        <button class="btn btn-warning" onclick="voirReponseHyp3Tableau()">👁 Voir les réponses</button>
+                    </div>
+                    <div id="feedback-hyp3-tableau" class="feedback"></div>
+                    <div id="hyp3-ecritures" style="display: none;">
+                        <div class="highlight-box info"><h4>✏️ Comptabilisez les 3 écritures :</h4></div>
+                        <div class="journal-entry">
+                            <div class="journal-header">📖 Écriture 1 : Transfert de la perte reportée</div>
+                            <div class="journal-line header"><span>Compte</span><span>Libellé</span><span>Débit</span><span>Crédit</span></div>
+                            <div class="journal-line"><input type="text" id="hyp3-e1-compte1"><span>Perte reportée ex. préc.</span><input type="number" id="hyp3-e1-debit1"><input type="number" id="hyp3-e1-credit1" disabled></div>
+                            <div class="journal-line"><input type="text" id="hyp3-e1-compte2"><span>Perte reportée</span><input type="number" id="hyp3-e1-debit2" disabled><input type="number" id="hyp3-e1-credit2"></div>
+                        </div>
+                        <div class="journal-entry">
+                            <div class="journal-header">📖 Écriture 2 : Dotation à la réserve légale</div>
+                            <div class="journal-line header"><span>Compte</span><span>Libellé</span><span>Débit</span><span>Crédit</span></div>
+                            <div class="journal-line"><input type="text" id="hyp3-e2-compte1"><span>Dotation à la réserve légale</span><input type="number" id="hyp3-e2-debit1"><input type="number" id="hyp3-e2-credit1" disabled></div>
+                            <div class="journal-line"><input type="text" id="hyp3-e2-compte2"><span>Réserve légale</span><input type="number" id="hyp3-e2-debit2" disabled><input type="number" id="hyp3-e2-credit2"></div>
+                        </div>
+                        <div class="journal-entry">
+                            <div class="journal-header">📖 Écriture 3 : Report du bénéfice</div>
+                            <div class="journal-line header"><span>Compte</span><span>Libellé</span><span>Débit</span><span>Crédit</span></div>
+                            <div class="journal-line"><input type="text" id="hyp3-e3-compte1"><span>Bénéfice à reporter</span><input type="number" id="hyp3-e3-debit1"><input type="number" id="hyp3-e3-credit1" disabled></div>
+                            <div class="journal-line"><input type="text" id="hyp3-e3-compte2"><span>Bénéfice reporté</span><input type="number" id="hyp3-e3-debit2" disabled><input type="number" id="hyp3-e3-credit2"></div>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-primary" onclick="verifierHyp3()">✓ Vérifier</button>
+                            <button class="btn btn-warning" onclick="voirReponseHyp3()">👁 Voir les réponses</button>
+                        </div>
+                        <div id="feedback-hyp3" class="feedback"></div>
+                        <div id="explication-hyp3" style="display: none;">
+                            <div class="highlight-box success"><h4>🎉 Félicitations ! Exemple du bénéfice terminé !</h4></div>
+                            <div class="t-accounts">
+                                <div class="t-account"><div class="t-account-title">1410 Perte reportée</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit">(0) 7.000</div><div class="t-account-side credit">(1) 7.000</div></div></div>
+                                <div class="t-account"><div class="t-account-title">6900 Perte rep. ex. préc.</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit">(1) 7.000</div><div class="t-account-side credit"></div></div></div>
+                                <div class="t-account"><div class="t-account-title">6920 Dotation RL</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit">(2) 650</div><div class="t-account-side credit"></div></div></div>
+                                <div class="t-account"><div class="t-account-title">6930 Bénéfice à reporter</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit">(3) 12.350</div><div class="t-account-side credit"></div></div></div>
+                                <div class="t-account"><div class="t-account-title">1400 Bénéfice reporté</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit"></div><div class="t-account-side credit">(3) 12.350</div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="showSection('benefice-step4')">← Retour</button>
+                <button class="btn btn-success" onclick="showSection('menu')">🏠 Retour au menu</button>
+            </div>
+        </div>
+
+        <!-- EXEMPLE 2 : PERTE - ÉTAPE 1 -->
+        <div id="perte-step1" class="section">
+            <div class="steps">
+                <span class="step active">1. Déterminer le résultat</span>
+                <span class="step">2. Affectation de la perte</span>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="icon">📋</span>Exemple 2 : La société DONALD (Perte)</div>
+                <div class="highlight-box warning">
+                    <h4>📝 Énoncé :</h4>
+                    <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                        <li>Capital : 100.000 € | Banque : 100.000 €</li>
+                        <li>Achat de marchandises : 50.000 € (+TVA 21%)</li>
+                        <li>Frais de publicité : 30.000 € (+TVA 21%)</li>
+                        <li><strong>Ventes : 60.000 € (+TVA 21%)</strong></li>
+                    </ul>
+                </div>
+                <div class="accounting-tables">
+                    <div class="table-container">
+                        <div class="table-header">BILAN</div>
+                        <div class="table-content">
+                            <div class="table-side left">
+                                <h4>Actif</h4>
+                                <div class="table-row"><span>Clients</span><span class="amount">72.600 €</span></div>
+                                <div class="table-row"><span>TVA à récupérer</span><span class="amount">4.200 €</span></div>
+                                <div class="table-row"><span>Banque</span><span class="amount">100.000 €</span></div>
+                                <div class="table-row total"><span>Total</span><span class="amount">176.800 €</span></div>
+                            </div>
+                            <div class="table-side">
+                                <h4>Passif</h4>
+                                <div class="table-row"><span>Capital</span><span class="amount">100.000 €</span></div>
+                                <div class="table-row"><span>Fournisseurs</span><span class="amount">96.800 €</span></div>
+                                <div class="table-row total"><span>Total</span><span class="amount">196.800 €</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <div class="table-header">COMPTE DE RÉSULTATS</div>
+                        <div class="table-content">
+                            <div class="table-side left">
+                                <h4>Charges</h4>
+                                <div class="table-row"><span>Achats march.</span><span class="amount">50.000 €</span></div>
+                                <div class="table-row"><span>SDB</span><span class="amount">30.000 €</span></div>
+                                <div class="table-row total"><span>Total</span><span class="amount">80.000 €</span></div>
+                            </div>
+                            <div class="table-side">
+                                <h4>Produits</h4>
+                                <div class="table-row"><span>Ventes march.</span><span class="amount">60.000 €</span></div>
+                                <div class="table-row result" id="perte-row" style="display: none;"><span>Perte</span><span class="amount">20.000 €</span></div>
+                                <div class="table-row total"><span>Total</span><span class="amount" id="produits-total-perte">60.000 €</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="highlight-box warning"><h4>🤔 Quel est le résultat ?</h4></div>
+                <div class="form-group">
+                    <div class="input-row">
+                        <input type="number" id="perte-resultat-montant">
+                        <span>€</span>
+                        <select id="perte-resultat-type">
+                            <option value="">Type...</option>
+                            <option value="benefice">Bénéfice</option>
+                            <option value="perte">Perte</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="verifierResultatPerte()">✓ Vérifier</button>
+                    <button class="btn btn-warning" onclick="voirReponseResultatPerte()">👁 Voir la réponse</button>
+                </div>
+                <div id="feedback-resultat-perte" class="feedback"></div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="showSection('menu')">← Retour au menu</button>
+                <button class="btn btn-primary" id="btn-next-perte-1" onclick="showSection('perte-step2')" disabled>Continuer →</button>
+            </div>
+        </div>
+
+        <!-- EXEMPLE 2 : PERTE - ÉTAPE 2 -->
+        <div id="perte-step2" class="section">
+            <div class="steps">
+                <span class="step completed">1. Déterminer le résultat</span>
+                <span class="step active">2. Affectation de la perte</span>
+            </div>
+            <div class="card">
+                <div class="card-title"><span class="icon">📉</span>Affectation de la perte</div>
+                <div class="highlight-box error">
+                    <h4>🔴 Pas d'affectation à la réserve légale !</h4>
+                    <p>En cas de <strong>PERTE</strong>, il n'y a <strong>JAMAIS</strong> d'affectation à la réserve légale, peu importe son niveau !</p>
+                </div>
+                <div class="highlight-box info"><h4>✏️ Complétez le tableau :</h4></div>
+                <table class="affectation-table">
+                    <thead><tr><th colspan="2">AFFECTATIONS ET PRÉLÈVEMENTS</th><th>Codes</th><th>Exercice</th></tr></thead>
+                    <tbody>
+                        <tr><td colspan="2"><strong>Perte à affecter</strong></td><td class="code">9906</td><td class="amount-cell"><input type="number" id="perte-tab-9906"> (négatif)</td></tr>
+                        <tr><td></td><td>Perte de l'exercice</td><td class="code">(9905)</td><td class="amount-cell"><input type="number" id="perte-tab-9905"> (négatif)</td></tr>
+                        <tr><td></td><td>Résultat reporté précédent</td><td class="code">14P</td><td class="amount-cell"><input type="number" id="perte-tab-14P"></td></tr>
+                        <tr><td></td><td>à la réserve légale</td><td class="code">6920</td><td class="amount-cell"><input type="number" id="perte-tab-6920"></td></tr>
+                        <tr class="error-row"><td colspan="2"><strong>Perte à reporter</strong></td><td class="code">(14)</td><td class="amount-cell"><input type="number" id="perte-tab-14"> (négatif)</td></tr>
+                    </tbody>
+                </table>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="verifierPerteTableau()">✓ Vérifier</button>
+                    <button class="btn btn-warning" onclick="voirReponsePerteTableau()">👁 Voir les réponses</button>
+                </div>
+                <div id="feedback-perte-tableau" class="feedback"></div>
+                <div id="perte-ecritures" style="display: none;">
+                    <div class="highlight-box info"><h4>✏️ Comptabilisez l'unique écriture :</h4></div>
+                    <div class="journal-entry">
+                        <div class="journal-header">📖 Report de la perte</div>
+                        <div class="journal-line header"><span>Compte</span><span>Libellé</span><span>Débit</span><span>Crédit</span></div>
+                        <div class="journal-line"><input type="text" id="perte-compte1"><span>Perte reportée</span><input type="number" id="perte-debit1"><input type="number" id="perte-credit1" disabled></div>
+                        <div class="journal-line"><input type="text" id="perte-compte2"><span>Perte à reporter</span><input type="number" id="perte-debit2" disabled><input type="number" id="perte-credit2"></div>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="verifierPerteEcriture()">✓ Vérifier</button>
+                        <button class="btn btn-warning" onclick="voirReponsePerteEcriture()">👁 Voir la réponse</button>
+                    </div>
+                    <div id="feedback-perte-ecriture" class="feedback"></div>
+                    <div id="explication-perte" style="display: none;">
+                        <div class="highlight-box success">
+                            <h4>✅ Explication :</h4>
+                            <p><strong>1410 "Perte reportée"</strong> = compte de bilan (actif négatif dans les capitaux propres).</p>
+                            <p><strong>7930 "Perte à reporter"</strong> = compte de produits (classe 7) qui solde le compte de résultats.</p>
+                        </div>
+                        <div class="t-accounts">
+                            <div class="t-account"><div class="t-account-title">1410 Perte reportée</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit">20.000</div><div class="t-account-side credit"></div></div></div>
+                            <div class="t-account"><div class="t-account-title">7930 Perte à reporter</div><div class="t-account-labels"><span>D</span><span>C</span></div><div class="t-account-body"><div class="t-account-side debit"></div><div class="t-account-side credit">20.000</div></div></div>
+                        </div>
+                        <div class="highlight-box success" style="margin-top: 2rem;"><h4>🎉 Félicitations ! Exemple de la perte terminé !</h4></div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" onclick="showSection('perte-step1')">← Retour</button>
+                <button class="btn btn-success" onclick="showSection('menu')">🏠 Retour au menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function startExample(type) { showSection(type === 'benefice' ? 'benefice-step1' : 'perte-step1'); }
+
+        function setAnswer(id, value) {
+            const el = document.getElementById(id);
+            if (el) { el.value = value; el.classList.add('shown-answer'); }
+        }
+
+        // BÉNÉFICE - Étape 1
+        function verifierResultatBenefice() {
+            const m = parseInt(document.getElementById('resultat-montant').value);
+            const t = document.getElementById('resultat-type').value;
+            const fb = document.getElementById('feedback-resultat-benefice');
+            if (m === 20000 && t === 'benefice') {
+                fb.className = 'feedback success show';
+                fb.innerHTML = '<strong>✅ Correct !</strong> Bénéfice de 20.000 € (Produits 100.000 - Charges 80.000)';
+                enableBenefice1();
+            } else {
+                fb.className = 'feedback error show';
+                fb.innerHTML = '<strong>❌ Incorrect.</strong> Vérifiez vos calculs.';
+            }
+        }
+
+        function voirReponseResultatBenefice() {
+            setAnswer('resultat-montant', 20000);
+            document.getElementById('resultat-type').value = 'benefice';
+            const fb = document.getElementById('feedback-resultat-benefice');
+            fb.className = 'feedback info show';
+            fb.innerHTML = '<strong>💡 Réponse :</strong> Bénéfice de <strong>20.000 €</strong>';
+            enableBenefice1();
+        }
+
+        function enableBenefice1() {
+            document.getElementById('btn-next-1').disabled = false;
+            document.getElementById('benefice-row').style.display = 'flex';
+            document.getElementById('charges-total').textContent = '100.000 €';
+        }
+
+        // Cas 1 - Tableau
+        function verifierCas1Tableau() {
+            const ok = parseInt(document.getElementById('cas1-tab-9906').value) === 20000 &&
+                       parseInt(document.getElementById('cas1-tab-9905').value) === 20000 &&
+                       parseInt(document.getElementById('cas1-tab-14P').value) === 0 &&
+                       parseInt(document.getElementById('cas1-tab-6920').value) === 0 &&
+                       parseInt(document.getElementById('cas1-tab-14').value) === 20000;
+            const fb = document.getElementById('feedback-cas1-tableau');
+            if (ok) {
+                fb.className = 'feedback success show';
+                fb.innerHTML = '<strong>✅ Parfait !</strong>';
+                document.getElementById('cas1-ecritures').style.display = 'block';
+            } else {
+                fb.className = 'feedback error show';
+                fb.innerHTML = '<strong>❌ Vérifiez vos réponses.</strong>';
+            }
+        }
+
+        function voirReponseCas1Tableau() {
+            setAnswer('cas1-tab-9906', 20000);
+            setAnswer('cas1-tab-9905', 20000);
+            setAnswer('cas1-tab-14P', 0);
+            setAnswer('cas1-tab-6920', 0);
+            setAnswer('cas1-tab-14', 20000);
+            document.getElementById('feedback-cas1-tableau').className = 'feedback info show';
+            document.getElementById('feedback-cas1-tableau').innerHTML = '<strong>💡 Réponses affichées.</strong>';
+            document.getElementById('cas1-ecritures').style.display = 'block';
+        }
+
+        function verifierCas1() {
+            const ok = document.getElementById('cas1-compte1').value.trim() === '6930' &&
+                       (document.getElementById('cas1-compte2').value.trim() === '1400' || document.getElementById('cas1-compte2').value.trim() === '140') &&
+                       parseInt(document.getElementById('cas1-debit1').value) === 20000 &&
+                       parseInt(document.getElementById('cas1-credit2').value) === 20000;
+            const fb = document.getElementById('feedback-cas1');
+            if (ok) {
+                fb.className = 'feedback success show';
+                fb.innerHTML = '<strong>✅ Parfait !</strong>';
+                document.getElementById('explication-cas1').style.display = 'block';
+                document.getElementById('btn-next-2').disabled = false;
+            } else {
+                fb.className = 'feedback error show';
+                fb.innerHTML = '<strong>❌ Utilisez 6930 au débit et 1400 au crédit, montants 20.000 €</strong>';
+            }
+        }
+
+        function voirReponseCas1() {
+            setAnswer('cas1-compte1', '6930');
+            setAnswer('cas1-compte2', '1400');
+            setAnswer('cas1-debit1', 20000);
+            setAnswer('cas1-credit2', 20000);
+            document.getElementById('feedback-cas1').className = 'feedback info show';
+            document.getElementById('feedback-cas1').innerHTML = '<strong>💡 Réponses affichées.</strong>';
+            document.getElementById('explication-cas1').style.display = 'block';
+            document.getElementById('btn-next-2').disabled = false;
+        }
+
+        // Hypothèse 1
+        function verifierHyp1Reserve() {
+            const fb = document.getElementById('feedback-hyp1-reserve');
+            if (parseInt(document.getElementById('hyp1-reserve').value) === 1000) {
+                fb.className = 'feedback success show';
+                fb.innerHTML = '<strong>✅ Correct !</strong> 5% × 20.000 = 1.000 €';
+                document.getElementById('hyp1-suite').style.display = 'block';
+            } else {
+                fb.className = 'feedback error show';
+                fb.innerHTML = '<strong>❌ Calculez 5% de 20.000 €</strong>';
+            }
+        }
+
+        function voirReponseHyp1Reserve() {
+            setAnswer('hyp1-reserve', 1000);
+            document.getElementById('feedback-hyp1-reserve').className = 'feedback info show';
+            document.getElementById('feedback-hyp1-reserve').innerHTML = '<strong>💡 Réponse : 1.000 €</strong>';
+            document.getElementById('hyp1-suite').style.display = 'block';
+        }
+
+        function verifierHyp1Tableau() {
+            const ok = parseInt(document.getElementById('hyp1-tab-9906').value) === 20000 &&
+                       parseInt(document.getElementById('hyp1-tab-9905').value) === 20000 &&
+                       parseInt(document.getElementById('hyp1-tab-14P').value) === 0 &&
+                       parseInt(document.getElementById('hyp1-tab-6920').value) === 1000 &&
+                       parseInt(document.getElementById('hyp1-tab-14').value) === 19000;
+            const fb = document.getElementById('feedback-hyp1-tableau');
+            if (ok) {
+                fb.className = 'feedback success show';
+                fb.innerHTML = '<strong>✅ Parfait !</strong>';
+                document.getElementById('hyp1-ecritures').style.display = 'block';
+            } else {
+                fb.className = 'feedback error show';
+                fb.innerHTML = '<strong>❌ Vérifiez : 20.000 - 1.000 = 19.000 €</strong>';
+            }
+        }
+
+        function voirReponseHyp1Tableau() {
+            setAnswer('hyp1-tab-9906', 20000);
+            setAnswer('hyp1-tab-9905', 20000);
+            setAnswer('hyp1-tab-14P', 0);
+            setAnswer('hyp1-tab-6920', 1000);
+            setAnswer('hyp1-tab-14', 19000);
+            document.getElementById('feedback-hyp1-tableau').className = 'feedback info show';
+            document.getElementById('feedback-hyp1-tableau').innerHTML = '<strong>💡 Réponses affichées.</strong>';
+            document.getElementById('hyp1-ecritures').style.display = 'block';
+        }
+
+        function verifierHyp1Ecritures() {
+            const ok = document.getElementById('hyp1-e1-compte1').value.trim() === '6920' &&
+                       (document.getElementById('hyp1-e1-compte2').value.trim() === '1300' || document.getElementById('hyp1-e1-compte2').value.trim() === '130') &&
+                       parseInt(document.getElementById('hyp1-e1-debit1').value) === 1000 &&
+                       parseInt(document.getElementById('hyp1-e1-credit2').value) === 1000 &&
+                       document.getElementById('hyp1-e2-compte1').value.trim() === '6930' &&
+                       (document.getElementById('hyp1-e2-compte2').value.trim() === '1400' || document.getElementById('hyp1-e2-compte2').value.trim() === '140') &&
+                       parseInt(document.getElementById('hyp1-e2-debit1').value) === 19000 &&
+                       parseInt(document.getElementById('hyp1-e2-credit2').value) === 19000;
+            const fb = document.getElementById('feedback-hyp1-ecritures');
+            if (ok) {
+                fb.className = 'feedback success show';
+                fb.innerHTML = '<strong>✅ Excellent !</strong>';
+                document.getElementById('explication-hyp1').style.display = 'block';
+                document.getElementById('btn-next-3').disabled = false;
+            } else {
+                fb.className = 'feedback error show';
+                fb.innerHTML = '<strong>❌ Vérifiez les comptes et montants</strong>';
+            }
+        }
+
+        function voirReponseHyp1Ecritures() {
+            setAnswer('hyp1-e1-compte1', '6920');
+            setAnswer('hyp1-e1-compte2', '1300');
+            setAnswer('hyp1-e1-debit1', 1000);
+            setAnswer('hyp1-e1-credit2', 1000);
+            setAnswer('hyp1-e2-compte1', '6930');
+            setAnswer('hyp1-e2-compte2', '1400');
+            setAnswer('hyp1-e2-debit1', 19000);
+            setAnswer('hyp1-e2-credit2', 19000);
+            document.getElementById('feedback-hyp1-ecritures').className = 'feedback info show';
+            document.getElementById('feedback-hyp1-ecritures').innerHTML = '<strong>💡 Réponses affichées.</strong>';
+            document.getElementById('explication-hyp1').style.display = 'block';
+            document.getElementById('btn-next-3').disabled = false;
+        }
+
+        // Hypothèse 2
+        function verifierHyp2Tableau() {
+            const ok = parseInt(document.getElementById('hyp2-tab-9906').value) === 22000 &&
+                       parseInt(document.getElementById('hyp2-tab-9905').value) === 20000 &&
+                       parseInt(document.getElementById('hyp2-tab-14P').value) === 2000 &&
+                       parseInt(document.getElementById('hyp2-tab-6920').value) === 1000 &&
+                       parseInt(document.getElementById('hyp2-tab-14').value) === 21000;
+            const fb = document.getElementById('feedback-hyp2-tableau');
+            if (ok) {
+                fb.className = 'feedback success show';
+                fb.innerHTML = '<strong>✅ Parfait !</strong>';
+                document.getElementById('hyp2-ecritures').style.display = 'block';
+            } else {
+                fb.className = 'feedback error show';
+                fb.innerHTML = '<strong>❌ Vérifiez : 20.000 + 2.000 = 22.000, puis 22.000 - 1.000 = 21.000</strong>';
+            }
+        }
+
+        function voirReponseHyp2Tableau() {
+            setAnswer('hyp2-tab-9906', 22000);
+            setAnswer('hyp2-tab-9905', 20000);
+            setAnswer('hyp2-tab-14P', 2000);
+            setAnswer('hyp2-tab-6920', 1000);
+            setAnswer('hyp2-tab-14', 21000);
+            document.getElementById('feedback-hyp2-tableau').className = 'feedback info show';
+            document.getElementById('feedback-hyp2-tableau').innerHTML = '<strong>💡 Réponses affichées.</strong>';
+            document.getElementById('hyp2-ecritures').style.display = 'block';
+        }
+
+        function verifierHyp2() {
+            const ok = (document.getElementById('hyp2-e1-compte1').value.trim() === '1400' || document.getElementById('hyp2-e1-compte1').value.trim() === '140') &&
+                       (document.getElementById('hyp2-e1-compte2').value.trim() === '7900' || document.getElementById('hyp2-e1-compte2').value.trim() === '790') &&
+                       parseInt(document.getElementById('hyp2-e1-debit1').value) === 2000 &&
+                       parseInt(document.getElementById('hyp2-e1-credit2').value) === 2000 &&
+                       document.getElementById('hyp2-e2-compte1').value.trim() === '6920' &&
+                       (document.getElementById('hyp2-e2-compte2').value.trim() === '1300' || document.getElementById('hyp2-e2-compte2').value.trim() === '130') &&
+                       parseInt(document.getElementById('hyp2-e2-debit1').value) === 1000 &&
+                       parseInt(document.getElementById('hyp2-e2-credit2').value) === 1000 &&
+                       document.getElementById('hyp2-e3-compte1').value.trim() === '6930' &&
+                       (document.getElementById('hyp2-e3-compte2').value.trim() === '1400' || document.getElementById('hyp2-e3-compte2').value.trim() === '140') &&
+                       parseInt(document.getElementById('hyp2-e3-debit1').value) === 21000 &&
+                       parseInt(document.getElementById('hyp2-e3-credit2').value) === 21000;
+            const fb = document.getElementById('feedback-hyp2');
+            if (ok) {
+                fb.className = 'feedback success show';
+                fb.innerHTML = '<strong>✅ Parfait !</strong>';
+                document.getElementById('explication-hyp2').style.display = 'block';
+                document.getElementById('btn-next-4').disabled = false;
+            } else {
+                fb.className = 'feedback error show';
+                fb.innerHTML = '<strong>❌ Vérifiez les comptes et montants</strong>';
+            }
+        }
+
+        function voirReponseHyp2() {
+            setAnswer('hyp2-e1-compte1', '1400');
+            setAnswer('hyp2-e1-compte2', '7900');
+            setAnswer('hyp2-e1-debit1', 2000);
+            setAnswer('hyp2-e1-credit2', 2000);
+            setAnswer('hyp2-e2-compte1', '6920');
+            setAnswer('hyp2-e2-compte2', '1300');
+            setAnswer('hyp2-e2-debit1', 1000);
+            setAnswer('hyp2-e2-credit2', 1000);
+            setAnswer('hyp2-e3-compte1', '6930');
+            setAnswer('hyp2-e3-compte2', '1400');
+            setAnswer('hyp2-e3-debit1', 21000);
+            setAnswer('hyp2-e3-credit2', 21000);
+            document.getElementById('feedback-hyp2').className = 'feedback info show';
+            document.getElementById('feedback-hyp2').innerHTML = '<strong>💡 Réponses affichées.</strong>';
+            document.getElementById('explication-hyp2').style.display = 'block';
+            document.getElementById('btn-next-4').disabled = false;
+        }
+
+        // Hypothèse 3
+        function verifierHyp3Reserve() {
+            const fb = document.getElementById('feedback-hyp3-reserve');
+            if (parseInt(document.getElementById('hyp3-reserve').value) === 650) {
+                fb.className = 'feedback success show';
+                fb.innerHTML = '<strong>✅ Correct !</strong> 5% × (20.000 - 7.000) = 650 €';
+                document.getElementById('hyp3-suite').style.display = 'block';
+            } else {
+                fb.className = 'feedback error show';
+                fb.innerHTML = '<strong>❌ Calculez 5% × (20.000 - 7.000)</strong>';
+            }
+        }
+
+        function voirReponseHyp3Reserve() {
+            setAnswer('hyp3-reserve', 650);
+            document.getElementById('feedback-hyp3-reserve').className = 'feedback info show';
+            document.getElementById('feedback-hyp3-reserve').innerHTML = '<strong>💡 Réponse : 650 €</strong>';
+            document.getElementById('hyp3-suite').style.display = 'block';
+        }
+
+        function verifierHyp3Tableau() {
+            const v14P = parseInt(document.getElementById('hyp3-tab-14P').value);
+            const ok = parseInt(document.getElementById('hyp3-tab-9906').value) === 13000 &&
+                       parseInt(document.getElementById('hyp3-tab-9905').value) === 20000 &&
+                       (v14P === -7000 || v14P === 7000) &&
+                       parseInt(document.getElementById('hyp3-tab-6920').value) === 650 &&
+                       parseInt(document.getElementById('hyp3-tab-14').value) === 12350;
+            const fb = document.getElementById('feedback-hyp3-tableau');
+            if (ok) {
+                fb.className = 'feedback success show';
+                fb.innerHTML = '<strong>✅ Parfait !</strong>';
+                document.getElementById('hyp3-ecritures').style.display = 'block';
+            } else {
+                fb.className = 'feedback error show';
+                fb.innerHTML = '<strong>❌ Vérifiez : 13.000 - 650 = 12.350</strong>';
+            }
+        }
+
+        function voirReponseHyp3Tableau() {
+            setAnswer('hyp3-tab-9906', 13000);
+            setAnswer('hyp3-tab-9905', 20000);
+            setAnswer('hyp3-tab-14P', -7000);
+            setAnswer('hyp3-tab-6920', 650);
+            setAnswer('hyp3-tab-14', 12350);
+            document.getElementById('feedback-hyp3-tableau').className = 'feedback info show';
+            document.getElementById('feedback-hyp3-tableau').innerHTML = '<strong>💡 Réponses affichées.</strong>';
+            document.getElementById('hyp3-ecritures').style.display = 'block';
+        }
+
+        function verifierHyp3() {
+            const ok = (document.getElementById('hyp3-e1-compte1').value.trim() === '6900' || document.getElementById('hyp3-e1-compte1').value.trim() === '690') &&
+                       (document.getElementById('hyp3-e1-compte2').value.trim() === '1410' || document.getElementById('hyp3-e1-compte2').value.trim() === '141') &&
+                       parseInt(document.getElementById('hyp3-e1-debit1').value) === 7000 &&
+                       parseInt(document.getElementById('hyp3-e1-credit2').value) === 7000 &&
+                       document.getElementById('hyp3-e2-compte1').value.trim() === '6920' &&
+                       (document.getElementById('hyp3-e2-compte2').value.trim() === '1300' || document.getElementById('hyp3-e2-compte2').value.trim() === '130') &&
+                       parseInt(document.getElementById('hyp3-e2-debit1').value) === 650 &&
+                       parseInt(document.getElementById('hyp3-e2-credit2').value) === 650 &&
+                       document.getElementById('hyp3-e3-compte1').value.trim() === '6930' &&
+                       (document.getElementById('hyp3-e3-compte2').value.trim() === '1400' || document.getElementById('hyp3-e3-compte2').value.trim() === '140') &&
+                       parseInt(document.getElementById('hyp3-e3-debit1').value) === 12350 &&
+                       parseInt(document.getElementById('hyp3-e3-credit2').value) === 12350;
+            const fb = document.getElementById('feedback-hyp3');
+            if (ok) {
+                fb.className = 'feedback success show';
+                fb.innerHTML = '<strong>✅ Excellent !</strong>';
+                document.getElementById('explication-hyp3').style.display = 'block';
+            } else {
+                fb.className = 'feedback error show';
+                fb.innerHTML = '<strong>❌ Vérifiez les comptes et montants</strong>';
+            }
+        }
+
+        function voirReponseHyp3() {
+            setAnswer('hyp3-e1-compte1', '6900');
+            setAnswer('hyp3-e1-compte2', '1410');
+            setAnswer('hyp3-e1-debit1', 7000);
+            setAnswer('hyp3-e1-credit2', 7000);
+            setAnswer('hyp3-e2-compte1', '6920');
+            setAnswer('hyp3-e2-compte2', '1300');
+            setAnswer('hyp3-e2-debit1', 650);
+            setAnswer('hyp3-e2-credit2', 650);
+            setAnswer('hyp3-e3-compte1', '6930');
+            setAnswer('hyp3-e3-compte2', '1400');
+            setAnswer('hyp3-e3-debit1', 12350);
+            setAnswer('hyp3-e3-credit2', 12350);
+            document.getElementById('feedback-hyp3').className = 'feedback info show';
+            document.getElementById('feedback-hyp3').innerHTML = '<strong>💡 Réponses affichées.</strong>';
+            document.getElementById('explication-hyp3').style.display = 'block';
+        }
+
+        // PERTE
+        function verifierResultatPerte() {
+            const m = parseInt(document.getElementById('perte-resultat-montant').value);
+            const t = document.getElementById('perte-resultat-type').value;
+            const fb = document.getElementById('feedback-resultat-perte');
+            if (m === 20000 && t === 'perte') {
+                fb.className = 'feedback success show';
+                fb.innerHTML = '<strong>✅ Correct !</strong> Perte de 20.000 € (Charges 80.000 - Produits 60.000)';
+                enablePerte1();
+            } else {
+                fb.className = 'feedback error show';
+                fb.innerHTML = '<strong>❌ Incorrect.</strong>';
+            }
+        }
+
+        function voirReponseResultatPerte() {
+            setAnswer('perte-resultat-montant', 20000);
+            document.getElementById('perte-resultat-type').value = 'perte';
+            document.getElementById('feedback-resultat-perte').className = 'feedback info show';
+            document.getElementById('feedback-resultat-perte').innerHTML = '<strong>💡 Réponse :</strong> Perte de <strong>20.000 €</strong>';
+            enablePerte1();
+        }
+
+        function enablePerte1() {
+            document.getElementById('btn-next-perte-1').disabled = false;
+            document.getElementById('perte-row').style.display = 'flex';
+            document.getElementById('produits-total-perte').textContent = '80.000 €';
+        }
+
+        function verifierPerteTableau() {
+            const v9906 = parseInt(document.getElementById('perte-tab-9906').value);
+            const v9905 = parseInt(document.getElementById('perte-tab-9905').value);
+            const v14 = parseInt(document.getElementById('perte-tab-14').value);
+            const ok = (v9906 === -20000 || v9906 === 20000) &&
+                       (v9905 === -20000 || v9905 === 20000) &&
+                       parseInt(document.getElementById('perte-tab-14P').value) === 0 &&
+                       parseInt(document.getElementById('perte-tab-6920').value) === 0 &&
+                       (v14 === -20000 || v14 === 20000);
+            const fb = document.getElementById('feedback-perte-tableau');
+            if (ok) {
+                fb.className = 'feedback success show';
+                fb.innerHTML = '<strong>✅ Parfait !</strong> Pas de réserve légale car perte !';
+                document.getElementById('perte-ecritures').style.display = 'block';
+            } else {
+                fb.className = 'feedback error show';
+                fb.innerHTML = '<strong>❌ Vérifiez : réserve légale = 0 en cas de perte</strong>';
+            }
+        }
+
+        function voirReponsePerteTableau() {
+            setAnswer('perte-tab-9906', -20000);
+            setAnswer('perte-tab-9905', -20000);
+            setAnswer('perte-tab-14P', 0);
+            setAnswer('perte-tab-6920', 0);
+            setAnswer('perte-tab-14', -20000);
+            document.getElementById('feedback-perte-tableau').className = 'feedback info show';
+            document.getElementById('feedback-perte-tableau').innerHTML = '<strong>💡 Réponses affichées.</strong>';
+            document.getElementById('perte-ecritures').style.display = 'block';
+        }
+
+        function verifierPerteEcriture() {
+            const ok = (document.getElementById('perte-compte1').value.trim() === '1410' || document.getElementById('perte-compte1').value.trim() === '141') &&
+                       (document.getElementById('perte-compte2').value.trim() === '7930' || document.getElementById('perte-compte2').value.trim() === '793') &&
+                       parseInt(document.getElementById('perte-debit1').value) === 20000 &&
+                       parseInt(document.getElementById('perte-credit2').value) === 20000;
+            const fb = document.getElementById('feedback-perte-ecriture');
+            if (ok) {
+                fb.className = 'feedback success show';
+                fb.innerHTML = '<strong>✅ Parfait !</strong>';
+                document.getElementById('explication-perte').style.display = 'block';
+            } else {
+                fb.className = 'feedback error show';
+                fb.innerHTML = '<strong>❌ Utilisez 1410 au débit et 7930 au crédit</strong>';
+            }
+        }
+
+        function voirReponsePerteEcriture() {
+            setAnswer('perte-compte1', '1410');
+            setAnswer('perte-compte2', '7930');
+            setAnswer('perte-debit1', 20000);
+            setAnswer('perte-credit2', 20000);
+            document.getElementById('feedback-perte-ecriture').className = 'feedback info show';
+            document.getElementById('feedback-perte-ecriture').innerHTML = '<strong>💡 Réponses affichées.</strong>';
+            document.getElementById('explication-perte').style.display = 'block';
+        }
+    </script>
 </body>
 </html>
